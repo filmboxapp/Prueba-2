@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>NEXUS PLAY - Cine & Series de Lujo</title>
+  <meta name="description" content="Explora el cine en su máxima expresión en NEXUS Play. Disfruta de películas y series con rendimiento y definición incomparables.">
+  
+  <!-- Fuentes Premium -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@500;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-dark: #020306;
+      --bg-card: #070a12;
+      --primary-emerald: #00f5a0;
+      --secondary-cyan: #00d9f5;
+      --primary-gradient: linear-gradient(135deg, var(--primary-emerald) 0%, var(--secondary-cyan) 100%);
+      --accent-glow: rgba(0, 245, 160, 0.15);
+      --text-main: #f3f4f6;
+      --text-muted: #6e7c8e;
+      --glass-bg: rgba(2, 3, 6, 0.85);
+      --glass-border: rgba(255, 255, 255, 0.04);
+      --card-radius: 16px;
+      --transition-premium: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Fondo de malla líquida decorativo */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -20%;
+      left: 50%;
+      transform: translate3d(-50%, 0, 0);
+      width: 140vw;
+      height: 100vh;
+      background: radial-gradient(circle, rgba(0, 245, 160, 0.05) 0%, rgba(0, 217, 245, 0.01) 50%, rgba(2, 3, 6, 0) 80%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* SCROLLBAR PERSONALIZADO */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-dark);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(0, 245, 160, 0.2);
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--primary-emerald);
+    }
+
+    /* HEADER HUD ULTRA-SLIM */
+    header {
+      position: sticky;
+      top: 0;
+      background: var(--glass-bg);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 16px 4%;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      z-index: 100;
+      transition: var(--transition-premium);
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .logo {
+      font-family: 'Outfit', sans-serif;
+      font-size: 26px;
+      font-weight: 900;
+      background: var(--primary-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -1.5px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .logo::after {
+      content: '';
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: var(--primary-emerald);
+      border-radius: 50%;
+      right: -10px;
+      bottom: 6px;
+      box-shadow: 0 0 10px var(--primary-emerald);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+      max-width: 400px;
+      justify-content: flex-end;
+    }
+
+    /* Buscador Estilo Consola */
+    .search-wrapper {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-wrapper svg {
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translate3d(0, -50%, 0);
+      width: 18px;
+      height: 18px;
+      fill: var(--text-muted);
+      transition: fill 0.3s ease;
+      pointer-events: none;
+    }
+
+    header input {
+      width: 100%;
+      padding: 12px 16px 12px 48px;
+      border-radius: 50px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      outline: none;
+      background: rgba(255, 255, 255, 0.03);
+      color: #ffffff;
+      font-size: 14px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      transition: var(--transition-premium);
+    }
+
+    header input::placeholder {
+      color: var(--text-muted);
+    }
+
+    header input:focus {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(0, 245, 160, 0.3);
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+
+    header input:focus + svg {
+      fill: var(--primary-emerald);
+    }
+
+    /* MARQUEE LÁSER */
+    .marquee {
+      width: 100%;
+      overflow: hidden;
+      background: rgba(0, 245, 160, 0.01);
+      border-bottom: 1px solid rgba(0, 245, 160, 0.06);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 10px 0;
+      white-space: nowrap;
+      letter-spacing: 1px;
+    }
+
+    .marquee span {
+      display: inline-block;
+      padding-left: 100%;
+      will-change: transform;
+      animation: scroll 25s linear infinite;
+    }
+
+    .marquee span strong {
+      color: var(--primary-emerald);
+      font-weight: 700;
+      text-shadow: 0 0 8px rgba(0, 245, 160, 0.2);
+    }
+
+    @keyframes scroll {
+      0%   { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-100%, 0, 0); }
+    }
+
+    /* CARRUSEL HERO BANNER */
+    .hero-banner {
+      padding: 30px 4% 10px 4%;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    .hero-slider-container {
+      position: relative;
+      width: 100%;
+      background-color: var(--bg-card);
+      border-radius: 28px;
+      overflow: hidden;
+      aspect-ratio: 21/9;
+      min-height: 320px;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.7);
+      border: 1px solid var(--glass-border);
+    }
+
+    .hero-slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      z-index: 1;
+      will-change: opacity, transform;
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      background-size: cover;
+      background-position: center 20%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 50px;
+      text-decoration: none;
+      color: #fff;
+    }
+
+    .hero-slide.active {
+      opacity: 1;
+      z-index: 2;
+    }
+
+    .hero-slide::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(to right, rgba(2, 3, 6, 0.95) 0%, rgba(2, 3, 6, 0.4) 60%, transparent 100%),
+                  linear-gradient(to top, rgba(2, 3, 6, 1) 0%, rgba(2, 3, 6, 0.2) 60%, transparent 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      max-width: 600px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transform: translate3d(0, 15px, 0);
+      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .hero-slide.active .hero-content {
+      transform: translate3d(0, 0, 0);
+    }
+
+    .hero-badge {
+      background: rgba(0, 245, 160, 0.08);
+      border: 1px solid rgba(0, 245, 160, 0.2);
+      color: var(--primary-emerald);
+      align-self: flex-start;
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      box-shadow: 0 4px 15px rgba(0, 245, 160, 0.05);
+    }
+
+    .hero-content h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 42px;
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -1px;
+      text-shadow: 0 2px 15px rgba(0,0,0,0.5);
+    }
+
+    .hero-content p {
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1.6;
+      max-width: 500px;
+    }
+
+    .hero-btn {
+      align-self: flex-start;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--primary-gradient);
+      color: var(--bg-dark);
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      transition: var(--transition-premium);
+      margin-top: 10px;
+      box-shadow: 0 4px 20px rgba(0, 245, 160, 0.2);
+    }
+
+    .hero-btn svg {
+      width: 14px;
+      height: 14px;
+      fill: var(--bg-dark);
+    }
+
+    .hero-slide:hover .hero-btn {
+      transform: translate3d(0, -3px, 0);
+      box-shadow: 0 10px 25px rgba(0, 245, 160, 0.35);
+    }
+
+    .slider-dots {
+      position: absolute;
+      bottom: 30px;
+      right: 50px;
+      display: flex;
+      gap: 10px;
+      z-index: 10;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      transition: var(--transition-premium);
+    }
+
+    .dot.active {
+      background: var(--primary-emerald);
+      width: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 245, 160, 0.4);
+    }
+
+    /* SECCIÓN DE CATÁLOGO */
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      max-width: 1600px;
+      margin: 40px auto 16px auto;
+      padding: 0 4%;
+      font-family: 'Outfit', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.5px;
+    }
+
+    .section-title::before {
+      content: '';
+      display: inline-block;
+      width: 5px;
+      height: 28px;
+      background: var(--primary-gradient);
+      border-radius: 4px;
+      box-shadow: 0 0 10px rgba(0, 245, 160, 0.3);
+    }
+
+    /* Fila Deslizable Horizontal */
+    .horizontal-scroll {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      padding: 10px 4% 25px 4%;
+      max-width: 1600px;
+      margin: 0 auto;
+      scrollbar-width: none;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .horizontal-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .horizontal-scroll .movie-card, 
+    .horizontal-scroll .skeleton-card {
+      flex: 0 0 calc(45% - 8px);
+      max-width: 200px;
+    }
+
+    /* Grid de Catálogo */
+    .movies-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      padding: 10px 4% 60px 4%;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    /* SKELETON LOADING ANIMATION CSS COMPLETO */
+    .skeleton-card {
+      position: relative;
+      aspect-ratio: 2/3;
+      border-radius: var(--card-radius);
+      overflow: hidden;
+      background-color: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.02);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 16px;
+    }
+
+    /* Efecto Shimmer Premium Obsidiana/Esmeralda */
+    .shimmer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        rgba(7, 10, 18, 0) 0%,
+        rgba(0, 245, 160, 0.03) 50%,
+        rgba(7, 10, 18, 0) 100%
+      );
+      background-size: 200% 100%;
+      animation: loading-shimmer 1.6s infinite linear;
+      z-index: 2;
+    }
+
+    @keyframes loading-shimmer {
+      0% {
+        background-position: -200% 0;
+      }
+      100% {
+        background-position: 200% 0;
+      }
+    }
+
+    .skeleton-thumb {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.015);
+    }
+
+    .skeleton-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 50px;
+      height: 18px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.03);
+      z-index: 3;
+    }
+
+    .skeleton-info {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .skeleton-line {
+      height: 14px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .skeleton-line.title {
+      width: 85%;
+    }
+
+    .skeleton-line.meta {
+      width: 45%;
+      height: 10px;
+    }
+
+    /* SKELETON HERO ANIMATION */
+    .skeleton-hero {
+      width: 100%;
+      height: 100%;
+      background: var(--bg-card);
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding: 50px;
+    }
+
+    .skeleton-hero-info {
+      width: 100%;
+      max-width: 550px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .skeleton-hero-badge {
+      width: 120px;
+      height: 24px;
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .skeleton-hero-title {
+      width: 70%;
+      height: 38px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .skeleton-hero-desc {
+      width: 90%;
+      height: 16px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .skeleton-hero-btn {
+      width: 150px;
+      height: 42px;
+      border-radius: 50px;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    /* Cards Estilo Premium */
+    .movie-card {
+      position: relative;
+      aspect-ratio: 2/3;
+      border-radius: var(--card-radius);
+      cursor: pointer;
+      overflow: hidden;
+      background-color: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      will-change: transform;
+      transition: var(--transition-premium);
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .movie-card-img {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-size: cover;
+      background-position: center;
+      transition: var(--transition-premium);
+    }
+
+    .movie-card:hover {
+      transform: translate3d(0, -8px, 0) scale(1.02);
+      border-color: rgba(0, 245, 160, 0.35);
+      box-shadow: 0 20px 40px rgba(0, 245, 160, 0.15);
+    }
+
+    .movie-card:hover .movie-card-img {
+      transform: scale(1.08);
+    }
+
+    .movie-card::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; bottom: 0; top: 0;
+      background: linear-gradient(to top, rgba(2, 3, 6, 0.98) 0%, rgba(2, 3, 6, 0.35) 45%, transparent 70%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Tipo de Formato Badge (Peli/Serie) */
+    .format-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(2, 3, 6, 0.8);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--glass-border);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      z-index: 2;
+    }
+
+    .format-badge.movie {
+      color: var(--primary-emerald);
+      border-color: rgba(0, 245, 160, 0.3);
+    }
+
+    .format-badge.tv {
+      color: var(--secondary-cyan);
+      border-color: rgba(0, 217, 245, 0.3);
+    }
+
+    /* Info Interna Card */
+    .movie-info {
+      position: relative;
+      width: 100%;
+      padding: 16px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .movie-info h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .movie-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .movie-rating {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      color: #ffd700;
+      font-weight: 700;
+    }
+
+    .movie-rating svg {
+      width: 12px;
+      height: 12px;
+      fill: currentColor;
+    }
+
+    /* PANTALLA DE DETALLES & PLAYER */
+    .details-page {
+      display: none; /* Controlado dinámicamente */
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 30px 4% 80px 4%;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--glass-border);
+      color: var(--text-main);
+      padding: 10px 20px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 30px;
+      transition: var(--transition-premium);
+    }
+
+    .btn-back:hover {
+      background: rgba(0, 245, 160, 0.05);
+      border-color: var(--primary-emerald);
+      color: var(--primary-emerald);
+    }
+
+    .btn-back svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    /* Estructura del Detalle */
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+
+    /* Reproductor Premium */
+    .player-container {
+      width: 100%;
+      background: #000;
+      border-radius: 24px;
+      overflow: hidden;
+      aspect-ratio: 16/9;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.8);
+      border: 1px solid var(--glass-border);
+      position: relative;
+    }
+
+    .player-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* Información de Contenido */
+    .content-details-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .details-title-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .details-title-row h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 36px;
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -1px;
+    }
+
+    .genres-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .genre-tag {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--glass-border);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .overview-text {
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* Selectores de Episodios para Series */
+    .series-selector-panel {
+      margin-top: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 24px;
+    }
+
+    .series-selector-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .series-selector-header h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .season-dropdown {
+      background: var(--bg-dark);
+      border: 1px solid var(--glass-border);
+      color: var(--text-main);
+      padding: 8px 16px;
+      border-radius: 12px;
+      outline: none;
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .season-dropdown:focus {
+      border-color: var(--primary-emerald);
+    }
+
+    .episodes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 12px;
+    }
+
+    .episode-item {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--glass-border);
+      padding: 14px;
+      border-radius: 12px;
+      text-align: center;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+      transition: var(--transition-premium);
+    }
+
+    .episode-item:hover {
+      background: rgba(0, 245, 160, 0.05);
+      border-color: var(--primary-emerald);
+      color: var(--primary-emerald);
+    }
+
+    .episode-item.active {
+      background: var(--primary-gradient);
+      color: var(--bg-dark);
+      border-color: transparent;
+      box-shadow: 0 5px 15px rgba(0, 245, 160, 0.25);
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--glass-border);
+      padding: 40px;
+      text-align: center;
+      background: #010103;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    footer a {
+      color: var(--primary-emerald);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* MEDIAS QUERIES ADAPTATIVAS (RESPONSIVE) */
+
+    /* Móviles */
+    @media (max-width: 480px) {
+      header {
+        padding: 12px 16px;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .nav-actions {
+        width: 100%;
+      }
+      .search-wrapper {
+        max-width: 100%;
+      }
+      .hero-banner {
+        padding: 16px 16px 10px 16px;
+      }
+      .hero-slider-container {
+        aspect-ratio: 16/10;
+      }
+      .hero-slide, .skeleton-hero {
+        padding: 24px;
+      }
+      .hero-content h1 {
+        font-size: 24px;
+      }
+      .hero-content p {
+        font-size: 12px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .hero-btn {
+        font-size: 11px;
+        padding: 8px 18px;
+      }
+      .slider-dots {
+        bottom: 16px;
+        right: 24px;
+      }
+      .movies-grid {
+        padding: 10px 16px 40px 16px;
+        gap: 12px;
+      }
+      .section-title {
+        padding: 0 16px;
+        font-size: 20px;
+        margin: 30px auto 12px auto;
+      }
+      .horizontal-scroll {
+        padding: 10px 16px 20px 16px;
+      }
+      .details-title-row h1 {
+        font-size: 28px;
+      }
+    }
+
+    /* Tablets */
+    @media (min-width: 768px) {
+      header {
+        padding: 14px 4%;
+      }
+      .hero-slider-container {
+        aspect-ratio: 16/7;
+      }
+      .movies-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        padding: 15px 4% 60px 4%;
+      }
+      .horizontal-scroll .movie-card,
+      .horizontal-scroll .skeleton-card {
+        flex: 0 0 calc(25% - 15px);
+      }
+      .detail-grid {
+        grid-template-columns: 2fr 1fr;
+        align-items: start;
+      }
+    }
+
+    /* Laptops y Computadoras de Escritorio */
+    @media (min-width: 1200px) {
+      .movies-grid {
+        grid-template-columns: repeat(6, 1fr);
+        gap: 24px;
+      }
+      .section-title {
+        font-size: 28px;
+      }
+      .horizontal-scroll .movie-card,
+      .horizontal-scroll .skeleton-card {
+        flex: 0 0 calc(16.66% - 20px);
+      }
+    }
+
+    /* Smart TVs y Pantallas de Alta Resolución */
+    @media (min-width: 1800px) {
+      header {
+        padding: 20px 6%;
+      }
+      header .logo {
+        font-size: 32px;
+      }
+      .movies-grid {
+        grid-template-columns: repeat(8, 1fr);
+        gap: 32px;
+      }
+      .horizontal-scroll .movie-card,
+      .horizontal-scroll .skeleton-card {
+        flex: 0 0 calc(12.5% - 28px);
+        max-width: 250px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a class="logo-container" onclick="navigateHome()">
+      <div class="logo">NEXUS PLAY</div>
+    </a>
+    <div class="nav-actions">
+      <div class="search-wrapper">
+        <svg viewBox="0 0 24 24">
+          <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+        </svg>
+        <input type="text" id="searchInput" placeholder="Buscar películas o series..." autocomplete="off">
+      </div>
+    </div>
+  </header>
+
+  <div class="marquee">
+    <span>⚡ <strong>ÚLTIMA ACTUALIZACIÓN GLOBAL DE CONTENIDO</strong> • ENLACES OPTIMIZADOS AUTOMÁTICOS CON UNLIMPLAY • NAVEGACIÓN INSTANTÁNEA PREMIUM • EXPERIMENTA NEXUS PLAY ⚡</span>
+  </div>
+
+  <!-- PÁGINA PRINCIPAL (HOME) -->
+  <main id="homePage">
+    <!-- Carrusel de Estrenos -->
+    <section class="hero-banner" id="heroBannerSection">
+      <div class="hero-slider-container" id="heroSlider">
+        <!-- Cargando slides -->
+      </div>
+    </section>
+
+    <!-- Tendencias -->
+    <h2 class="section-title" id="trendsTitle">Estrenos del Momento</h2>
+    <section class="horizontal-scroll" id="trendsSection">
+      <!-- Cargando contenido en horizontal -->
+    </section>
+
+    <!-- Catálogo Completo -->
+    <h2 class="section-title" id="catalogTitle">Catálogo de Lujo</h2>
+    <section class="movies-grid" id="catalogSection">
+      <!-- Cargando grid principal -->
+    </section>
+  </main>
+
+  <!-- PÁGINA DE REPRODUCTOR & DETALLES -->
+  <section class="details-page" id="detailsPage">
+    <button class="btn-back" onclick="navigateHome()">
+      <svg viewBox="0 0 24 24">
+        <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+      </svg>
+      Volver al Catálogo
+    </button>
+
+    <div class="detail-grid">
+      <!-- Reproductor -->
+      <div>
+        <div class="player-container" id="playerWrapper">
+          <!-- Iframe cargado dinámicamente -->
+        </div>
+
+        <!-- Selector de Episodios (Solo para series) -->
+        <div class="series-selector-panel" id="seriesSelectorPanel" style="display: none;">
+          <div class="series-selector-header">
+            <h3>Temporada y Episodio</h3>
+            <select class="season-dropdown" id="seasonDropdown" onchange="changeSeason(this.value)">
+              <!-- Opciones de temporadas -->
+            </select>
+          </div>
+          <div class="episodes-grid" id="episodesGrid">
+            <!-- Capítulos de la temporada seleccionada -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Info del título -->
+      <div class="content-details-panel">
+        <div class="details-title-row">
+          <span class="hero-badge" id="detailMediaType">Película</span>
+          <h1 id="detailTitle">Cargando...</h1>
+          <div class="movie-meta">
+            <span class="movie-rating">
+              <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              <strong id="detailRating">8.5</strong>
+            </span>
+            <span id="detailYear">2026</span>
+          </div>
+        </div>
+
+        <div class="genres-container" id="detailGenres">
+          <!-- Tags de Géneros -->
+        </div>
+
+        <p class="overview-text" id="detailOverview">
+          Cargando descripción detallada desde TMDB API...
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 <a onclick="navigateHome()" style="cursor:pointer">NEXUS PLAY</a> - Vive el cine del futuro en Liquid Emerald. Todos los derechos reservados.</p>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // CONFIGURACIÓN DIRECTA DE LA API TMDB (Sustituye por tu API Key real)
+    // =========================================================================
+    const TMDB_API_KEY = "e5c9dbb21811cb00d1294c22a659026e"; // Ingresa tu API Key de TMDB v3 aquí
+    
+    // Estados Globales
+    let currentSlideIndex = 0;
+    let slideInterval;
+    let activeCatalog = []; // Almacena contenido cargado para búsquedas
+    let currentOpenMedia = { id: null, type: null, season: 1, episode: 1 };
+
+    // Base de datos de Demostración/Respaldo Premium (Si el token arriba no funciona o está vacío)
+    const demoCatalog = [
+      { id: 823464, title: "Godzilla x Kong: The New Empire", poster_path: "/bmlkCgW86g0zR6H6gAdgSRgX9O0.jpg", vote_average: 7.2, release_date: "2024-03-27", media_type: "movie", overview: "El todopoderoso Kong y el temible Godzilla se enfrentan a una colosal amenaza no descubierta oculta dentro de nuestro mundo." },
+      { id: 93405, title: "Squid Game", poster_path: "/d99Z8797g696gE09E80C9u7f8X.jpg", vote_average: 8.3, release_date: "2021-09-17", media_type: "tv", overview: "Cientos de jugadores con problemas de dinero aceptan una invitación para competir en juegos infantiles. Dentro les espera un premio tentador... con desafíos mortales." },
+      { id: 634492, title: "Spider-Man: No Way Home", poster_path: "/uDoWzHgHGctBfN6I88ZgY6vWe7d.jpg", vote_average: 8.0, release_date: "2021-12-15", media_type: "movie", overview: "Tras descubrirse la identidad de Peter Parker, este pide ayuda al Doctor Strange para restaurar su secreto, rompiendo los límites del multiverso." },
+      { id: 76479, title: "The Boys", poster_path: "/7Ns78pY6u98g0X73H0gAdgSRgX7O.jpg", vote_average: 8.5, release_date: "2019-07-25", media_type: "tv", overview: "Un grupo de vigilantes se propone acabar con los superhéroes corruptos que abusan de sus superpoderes y estatus de celebridades." },
+      { id: 1022789, title: "Inside Out 2", poster_path: "/VPN78pY879GzR6H6gAdgSRgX9O1.jpg", vote_average: 7.7, release_date: "2024-06-12", media_type: "movie", overview: "Alegría, Tristeza, Ira, Temor y Desagrado vuelven a la mente de Riley justo cuando aparecen nuevas emociones como la Ansiedad." },
+      { id: 1399, title: "Game of Thrones", poster_path: "/1XSgoFvEh8160gGgAdgSRgX9O2.jpg", vote_average: 8.4, release_date: "2011-04-17", media_type: "tv", overview: "Siete familias nobles luchan por el control de la mítica tierra de Westeros en este espectacular juego por el Trono de Hierro." },
+      { id: 653346, title: "Kingdom of the Planet of the Apes", poster_path: "/gKCoYgW86g0zR6H6gAdgSRgX9O3.jpg", vote_average: 7.1, release_date: "2024-05-08", media_type: "movie", overview: "Varios años después del reinado de César, un joven simio emprende un viaje que le llevará a cuestionar todo lo que le han enseñado." },
+      { id: 124364, title: "The Umbrella Academy", poster_path: "/8678pY6u98g0X73H0gAdgSRgX7O.jpg", vote_average: 8.6, release_date: "2019-02-15", media_type: "tv", overview: "Una familia disfuncional de superhéroes se reúne para resolver la misteriosa muerte de su padre y detener la inminente amenaza del apocalipsis mundial." }
+    ];
+
+    // Al Iniciar la App
+    window.onload = function() {
+      loadContent();
+      window.onpopstate = handleRouting;
+    };
+
+    // FUNCIÓN DE CREACIÓN DE SKELETONS DINÁMICOS
+    function insertSkeletons(containerId, count) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = '';
+      const fragment = document.createDocumentFragment();
+
+      for (let i = 0; i < count; i++) {
+        const skeletonCard = document.createElement('div');
+        skeletonCard.className = 'skeleton-card';
+        skeletonCard.innerHTML = `
+          <div class="shimmer"></div>
+          <div class="skeleton-thumb"></div>
+          <div class="skeleton-badge"></div>
+          <div class="skeleton-info">
+            <div class="skeleton-line title"></div>
+            <div class="skeleton-line meta"></div>
+          </div>
+        `;
+        fragment.appendChild(skeletonCard);
+      }
+      container.appendChild(fragment);
+    }
+
+    // Insertar Skeleton para Slider Hero
+    function insertHeroSkeleton() {
+      const slider = document.getElementById('heroSlider');
+      slider.innerHTML = `
+        <div class="skeleton-hero">
+          <div class="shimmer"></div>
+          <div class="skeleton-hero-info">
+            <div class="skeleton-hero-badge"></div>
+            <div class="skeleton-hero-title"></div>
+            <div class="skeleton-hero-desc"></div>
+            <div class="skeleton-hero-desc" style="width: 70%;"></div>
+            <div class="skeleton-hero-btn"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Consumo de Datos de TMDB API o Fallback Inteligente
+    async function fetchFromTMDB(endpoint, queryParams = '') {
+      if (!TMDB_API_KEY || TMDB_API_KEY === "YOUR_API_KEY_HERE") return null;
+      try {
+        const response = await fetch(`https://api.themoviedb.org/3/${endpoint}?api_key=${TMDB_API_KEY}&language=es-ES${queryParams}`);
+        if (!response.ok) throw new Error("API Limit o Token inválido");
+        return await response.json();
+      } catch (err) {
+        console.error("Error en TMDB Fetch:", err);
+        return null;
+      }
+    }
+
+    // Carga inicial coordinada de películas y series
+    async function loadContent() {
+      // 1. Mostrar skeletons de inmediato para dar feedback premium instantáneo
+      insertHeroSkeleton();
+      insertSkeletons('trendsSection', 6);
+      insertSkeletons('catalogSection', 12);
+
+      let trendingList = [];
+      let popularList = [];
+
+      // Simular un retraso corto de medio segundo para apreciar la animación premium de carga
+      await new Promise(resolve => setTimeout(resolve, 500));
+
+      if (TMDB_API_KEY && TMDB_API_KEY !== "YOUR_API_KEY_HERE") {
+        // Carga Dinámica desde la API Real de TMDB
+        const trendingMovies = await fetchFromTMDB('trending/movie/week');
+        const trendingTv = await fetchFromTMDB('trending/tv/week');
+        const popularMovies = await fetchFromTMDB('movie/popular');
+
+        if (trendingMovies && trendingMovies.results) {
+          trendingList = trendingMovies.results.slice(0, 10).map(m => ({ ...m, media_type: 'movie' }));
+        }
+        if (trendingTv && trendingTv.results) {
+          popularList = trendingTv.results.slice(0, 12).map(t => ({ ...t, media_type: 'tv' }));
+        }
+        
+        // Unificar contenido
+        activeCatalog = [...trendingList, ...popularList];
+      }
+
+      // Si no hay API KEY o falla, usamos el demo premium de respaldo
+      if (activeCatalog.length === 0) {
+        activeCatalog = demoCatalog;
+        trendingList = demoCatalog.filter(m => m.media_type === 'movie');
+        popularList = demoCatalog.filter(m => m.media_type === 'tv');
+      }
+
+      // 2. Renderizar contenido real quitando los Skeletons
+      renderHeroSlider(activeCatalog.slice(0, 5));
+      renderHorizontalSection(trendingList, 'trendsSection');
+      renderGridSection(activeCatalog, 'catalogSection');
+
+      // Comprobar si hay rutas previas en la URL para abrirlas
+      handleRouting();
+    }
+
+    // Renderizador del Slider Hero de Estrenos
+    function renderHeroSlider(featured) {
+      const slider = document.getElementById('heroSlider');
+      if (!featured || featured.length === 0) return;
+
+      slider.innerHTML = '';
+      const fragment = document.createDocumentFragment();
+
+      featured.forEach((item, index) => {
+        const slide = document.createElement('div');
+        slide.className = `hero-slide ${index === 0 ? 'active' : ''}`;
+        const posterUrl = item.backdrop_path 
+          ? `https://image.tmdb.org/t/p/original${item.backdrop_path}` 
+          : `https://image.tmdb.org/t/p/original${item.poster_path}`;
+        
+        // Si usamos demo y el póster no se extrae de TMDB
+        const finalPoster = item.poster_path.startsWith('/') ? `https://image.tmdb.org/t/p/original${item.poster_path}` : item.poster_path;
+        slide.style.backgroundImage = `url('${item.backdrop_path ? posterUrl : finalPoster}')`;
+
+        const content = document.createElement('div');
+        content.className = 'hero-content';
+
+        const badge = document.createElement('span');
+        badge.className = 'hero-badge';
+        badge.textContent = item.media_type === 'tv' ? 'SERIE PREMIUM' : 'PELÍCULA ESTRENO';
+
+        const title = document.createElement('h1');
+        title.textContent = item.title || item.name;
+
+        const desc = document.createElement('p');
+        desc.textContent = item.overview || "Descubre esta fabulosa producción en NEXUS PLAY. Streaming ultra optimizado de alta fidelidad.";
+
+        const playBtn = document.createElement('button');
+        playBtn.className = 'hero-btn';
+        playBtn.innerHTML = `
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          Reproducir Ahora
+        `;
+        playBtn.onclick = (e) => {
+          e.preventDefault();
+          openMedia(item.id, item.media_type);
+        };
+
+        content.appendChild(badge);
+        content.appendChild(title);
+        content.appendChild(desc);
+        content.appendChild(playBtn);
+        slide.appendChild(content);
+        fragment.appendChild(slide);
+      });
+
+      // Dots del Carrusel
+      const dotsContainer = document.createElement('div');
+      dotsContainer.className = 'slider-dots';
+      featured.forEach((_, index) => {
+        const dot = document.createElement('div');
+        dot.className = `dot ${index === 0 ? 'active' : ''}`;
+        dot.onclick = () => goToSlide(index);
+        dotsContainer.appendChild(dot);
+      });
+
+      fragment.appendChild(dotsContainer);
+      slider.appendChild(fragment);
+
+      startSlideShow();
+    }
+
+    function startSlideShow() {
+      clearInterval(slideInterval);
+      slideInterval = setInterval(() => {
+        const slides = document.querySelectorAll('.hero-slide');
+        if (slides.length === 0) return;
+        let nextIndex = (currentSlideIndex + 1) % slides.length;
+        goToSlide(nextIndex);
+      }, 6000);
+    }
+
+    function goToSlide(index) {
+      const slides = document.querySelectorAll('.hero-slide');
+      const dots = document.querySelectorAll('.dot');
+      if (slides.length === 0 || !slides[currentSlideIndex]) return;
+
+      slides[currentSlideIndex].classList.remove('active');
+      dots[currentSlideIndex].classList.remove('active');
+
+      currentSlideIndex = index;
+
+      slides[currentSlideIndex].classList.add('active');
+      dots[currentSlideIndex].classList.add('active');
+    }
+
+    // Renderizador de Secciones Horizontales
+    function renderHorizontalSection(items, containerId) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = '';
+      const fragment = document.createDocumentFragment();
+
+      items.forEach(item => {
+        const card = createMovieCard(item);
+        fragment.appendChild(card);
+      });
+
+      container.appendChild(fragment);
+    }
+
+    // Renderizador de Secciones en Rejilla (Grid)
+    function renderGridSection(items, containerId) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = '';
+      const fragment = document.createDocumentFragment();
+
+      items.forEach(item => {
+        const card = createMovieCard(item);
+        fragment.appendChild(card);
+      });
+
+      container.appendChild(fragment);
+    }
+
+    // Constructor de Tarjetas (Cards)
+    function createMovieCard(item) {
+      const card = document.createElement('div');
+      card.className = 'movie-card';
+      card.onclick = () => openMedia(item.id, item.media_type || 'movie');
+
+      // Imagen de Fondo
+      const imgDiv = document.createElement('div');
+      imgDiv.className = 'movie-card-img';
+      const posterUrl = item.poster_path.startsWith('/') 
+        ? `https://image.tmdb.org/t/p/w500${item.poster_path}` 
+        : item.poster_path;
+      imgDiv.style.backgroundImage = `url('${posterUrl}')`;
+      card.appendChild(imgDiv);
+
+      // Badge de tipo de formato
+      const typeBadge = document.createElement('span');
+      const isTv = item.media_type === 'tv';
+      typeBadge.className = `format-badge ${isTv ? 'tv' : 'movie'}`;
+      typeBadge.textContent = isTv ? 'SERIE' : 'CINE';
+      card.appendChild(typeBadge);
+
+      // Información Inferior
+      const info = document.createElement('div');
+      info.className = 'movie-info';
+
+      const title = document.createElement('h3');
+      title.textContent = item.title || item.name;
+      info.appendChild(title);
+
+      const meta = document.createElement('div');
+      meta.className = 'movie-meta';
+
+      const rating = document.createElement('span');
+      rating.className = 'movie-rating';
+      rating.innerHTML = `
+        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        ${Number(item.vote_average || 0).toFixed(1)}
+      `;
+      meta.appendChild(rating);
+
+      const releaseDate = item.release_date || item.first_air_date || '2026';
+      const year = document.createElement('span');
+      year.textContent = releaseDate.split('-')[0];
+      meta.appendChild(year);
+
+      info.appendChild(meta);
+      card.appendChild(info);
+
+      return card;
+    }
+
+    // BUSCADOR INTELIGENTE INTEGRADO
+    const searchInput = document.getElementById('searchInput');
+    let searchTimeout;
+
+    searchInput.addEventListener('input', () => {
+      clearTimeout(searchTimeout);
+      const query = searchInput.value.trim().toLowerCase();
+
+      searchTimeout = setTimeout(async () => {
+        if (query.length > 0) {
+          // Ocultar slider para centrar la atención en la búsqueda
+          document.getElementById('heroBannerSection').style.display = 'none';
+          document.getElementById('trendsTitle').style.display = 'none';
+          document.getElementById('trendsSection').style.display = 'none';
+          document.getElementById('catalogTitle').textContent = "Resultados Encontrados";
+
+          // Mostrar skeletons de búsqueda
+          insertSkeletons('catalogSection', 6);
+
+          if (TMDB_API_KEY && TMDB_API_KEY !== "YOUR_API_KEY_HERE") {
+            // Cargar búsqueda en tiempo real desde la API de TMDB
+            const res = await fetchFromTMDB('search/multi', `&query=${encodeURIComponent(query)}`);
+            if (res && res.results) {
+              const filteredResults = res.results.filter(i => i.media_type === 'movie' || i.media_type === 'tv');
+              renderGridSection(filteredResults, 'catalogSection');
+            }
+          } else {
+            // Búsqueda en el catálogo demo local
+            const localResults = activeCatalog.filter(m => {
+              const titleText = (m.title || m.name || '').toLowerCase();
+              return titleText.includes(query);
+            });
+            renderGridSection(localResults, 'catalogSection');
+          }
+        } else {
+          // Restaurar página de inicio original
+          document.getElementById('heroBannerSection').style.display = 'block';
+          document.getElementById('trendsTitle').style.display = 'flex';
+          document.getElementById('trendsSection').style.display = 'flex';
+          document.getElementById('catalogTitle').textContent = "Catálogo de Lujo";
+          loadContent();
+        }
+      }, 400);
+    });
+
+    // SISTEMA DE ENRUTAMIENTO DINÁMICO (SPA AUTOMATIZADO)
+    function openMedia(id, type, season = 1, episode = 1) {
+      currentOpenMedia = { id, type, season, episode };
+
+      // Cambiar URL limpiamente sin recargar la página
+      let newUrl = `?id=${id}&type=${type}`;
+      if (type === 'tv') {
+        newUrl += `&season=${season}&episode=${episode}`;
+      }
+      history.pushState(currentOpenMedia, '', newUrl);
+
+      renderDetailsPage();
+    }
+
+    function navigateHome() {
+      history.pushState({}, '', window.location.pathname);
+      document.getElementById('homePage').style.display = 'block';
+      document.getElementById('detailsPage').style.display = 'none';
+      window.scrollTo(0, 0);
+    }
+
+    function handleRouting() {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id');
+      const type = params.get('type');
+      const season = parseInt(params.get('season')) || 1;
+      const episode = parseInt(params.get('episode')) || 1;
+
+      if (id && type) {
+        openMedia(id, type, season, episode);
+      } else {
+        navigateHome();
+      }
+    }
+
+    // RENDERIZADO DE PÁGINA DE DETALLES Y EMBED PLAYER
+    async function renderDetailsPage() {
+      const { id, type, season, episode } = currentOpenMedia;
+      
+      document.getElementById('homePage').style.display = 'none';
+      const detailsPage = document.getElementById('detailsPage');
+      detailsPage.style.display = 'block';
+      window.scrollTo(0, 0);
+
+      // Cargar reproductor dinámico con URLs precisas unlimplay.com
+      const playerWrapper = document.getElementById('playerWrapper');
+      let embedUrl = "";
+      
+      if (type === 'movie') {
+        embedUrl = `https://unlimplay.com/f/embed/movie/${id}`;
+        document.getElementById('seriesSelectorPanel').style.display = 'none';
+      } else {
+        embedUrl = `https://unlimplay.com/f/embed/tv/${id}/${season}/${episode}`;
+        document.getElementById('seriesSelectorPanel').style.display = 'block';
+        setupSeriesSelector(id, season, episode);
+      }
+
+      // Inyectar reproductor en iframe premium
+      playerWrapper.innerHTML = `
+        <iframe src="${embedUrl}" 
+                allowfullscreen 
+                scrolling="no" 
+                allow="autoplay; encrypted-media">
+        </iframe>
+      `;
+
+      // Cargar detalles específicos desde la API o catálogo demo
+      let details = null;
+      if (TMDB_API_KEY && TMDB_API_KEY !== "YOUR_API_KEY_HERE") {
+        details = await fetchFromTMDB(`${type}/${id}`);
+      }
+
+      if (!details) {
+        // Fallback al catálogo de demostración
+        details = activeCatalog.find(m => m.id == id);
+      }
+
+      if (details) {
+        document.getElementById('detailTitle').textContent = details.title || details.name;
+        document.getElementById('detailMediaType').textContent = type === 'tv' ? 'Serie Original' : 'Película de Estreno';
+        document.getElementById('detailRating').textContent = Number(details.vote_average || 0).toFixed(1);
+        document.getElementById('detailYear').textContent = (details.release_date || details.first_air_date || '2026').split('-')[0];
+        document.getElementById('detailOverview').textContent = details.overview || "No hay sinopsis disponible actualmente.";
+
+        // Renderizar géneros
+        const genresBox = document.getElementById('detailGenres');
+        genresBox.innerHTML = '';
+        if (details.genres) {
+          details.genres.forEach(g => {
+            const span = document.createElement('span');
+            span.className = 'genre-tag';
+            span.textContent = g.name;
+            genresBox.appendChild(span);
+          });
+        } else {
+          ['Estreno', 'Premium', 'HD'].forEach(text => {
+            const span = document.createElement('span');
+            span.className = 'genre-tag';
+            span.textContent = text;
+            genresBox.appendChild(span);
+          });
+        }
+      }
+    }
+
+    // Configurar el panel selector de episodios para Series
+    async function setupSeriesSelector(seriesId, activeSeason, activeEpisode) {
+      const dropdown = document.getElementById('seasonDropdown');
+      const grid = document.getElementById('episodesGrid');
+      
+      dropdown.innerHTML = '';
+      grid.innerHTML = '';
+
+      let totalSeasons = 3; // Valor de demostración predeterminado
+      let episodesInActiveSeason = 10; // Capítulos predeterminados en demo
+
+      if (TMDB_API_KEY && TMDB_API_KEY !== "YOUR_API_KEY_HERE") {
+        const seriesData = await fetchFromTMDB(`tv/${seriesId}`);
+        if (seriesData) {
+          totalSeasons = seriesData.number_of_seasons || 1;
+          const selectedSeasonData = await fetchFromTMDB(`tv/${seriesId}/season/${activeSeason}`);
+          if (selectedSeasonData && selectedSeasonData.episodes) {
+            episodesInActiveSeason = selectedSeasonData.episodes.length;
+          }
+        }
+      }
+
+      // Cargar dropdown de temporadas
+      for (let s = 1; s <= totalSeasons; s++) {
+        const opt = document.createElement('option');
+        opt.value = s;
+        opt.textContent = `Temporada ${s}`;
+        if (s == activeSeason) opt.selected = true;
+        dropdown.appendChild(opt);
+      }
+
+      // Cargar rejilla de capítulos
+      for (let ep = 1; ep <= episodesInActiveSeason; ep++) {
+        const epBox = document.createElement('div');
+        epBox.className = `episode-item ${ep == activeEpisode ? 'active' : ''}`;
+        epBox.textContent = `Capítulo ${ep}`;
+        epBox.onclick = () => {
+          openMedia(seriesId, 'tv', activeSeason, ep);
+        };
+        grid.appendChild(epBox);
+      }
+    }
+
+    // Manejar el cambio de temporada desde el selector dropdown
+    function changeSeason(newSeason) {
+      const { id } = currentOpenMedia;
+      openMedia(id, 'tv', newSeason, 1);
+    }
+  </script>
+</body>
+    </html>
